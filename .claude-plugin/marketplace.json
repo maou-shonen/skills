@@ -91,7 +91,7 @@
     },
     {
       "name": "maou-claude",
-      "version": "2026.1126.0",
+      "version": "2026.1130.0",
       "source": "./plugins/claude",
       "strict": false,
       "description": "Claude Code only. pstack (upstream Claude Code tree) plus self-authored skills."
