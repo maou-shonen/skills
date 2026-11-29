@@ -19,6 +19,7 @@
 引：上游 `harness/pstack/claude-code/skills/` 全引。
 
 - `harness/pstack/claude-code/agents/poteto-agent.md`、`harness/pstack/claude-code/agents/comment-sicko.md` → `agents/`（只改 `model`／`effort`，見 0.15.46）。
+- `skills/poteto-mode/SKILL.md` 的 frontmatter 刪 `disable-model-invocation: true` → 刻意偏離：Claude 版要讓模型自動調用，不必先打 `/poteto-mode`。description 與本文照上游，omp 版不變。跟進上游時保留此刪除。
 
 ## 0.15.46
 
