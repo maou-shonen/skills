@@ -6,6 +6,29 @@
 
 `audit` 讀最新版本節：pin 上游每個 `pstack/skills/<skill>` 要在 `plugins/omp/skills/pstack/` 有同名資料夾，`pstack/agents/*`、`pstack/automations/*` 要在引／不引／待定有名。待定放行但提醒。
 
+## 0.15.49
+
+基底：`pins/pstack.pin`。替換規則沿用 0.15.36 節。
+
+- `statechart` 新增 Lean 4 證明編譯（`statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]`）：一次 elaboration 寫出 `lemmas.mmd`（lemma 依賴流程圖，上限 60 節點；實線跨編譯器輔助宣告，虛線 `via def` 跨使用者定義／opaque／inductive，粗線標最短路徑到未證明缺口）、`proof.mmd`（證明樹，上限 40 塊；預設把 `mp`／`mpr`／`inl`／`inr`／`zero`／`succ`／`nil`／`cons`／`true`／`false` 等 case tag 翻成白話並省略型別與 tactic，`--tactics` 才顯示原始 tactic 行）、`report.md`（稽核結論、最短未證明路徑、完整 axiom 清單、未截斷的假設／goal／tactic）與 `facts.json`（`format: 1`）→ 引（`scripts/lean/**`、測試與 `lean-corpus/` 原樣）。
+- `--view` 可提供 `title`、`lemma(info)`、`group(info)`、`branch(info)`、`caseLabel(tag, info)`，把圖改寫成非 Lean 讀者看得懂的文字；view 不得隱藏目標定理、`sorry`、失敗步驟、自訂 axiom、native 計算或依賴未證明缺口的 lemma，也不得改信任等級或把未證明分支變綠，違反 exit 2。
+- 信任邊界：閉合證明最多依 `propext`、`Classical.choice`、`Quot.sound` → exit 0；`sorry`、目標定理內的失敗步驟、未解 goal、`native_decide`／`Lean.ofReduceBool` 等未檢查 native 計算、自訂 axiom → exit 1；參數、`--view`、工具鏈 pin、`module` 標頭、找不到或指到多個定理、`checkAxioms`／`checkTree` 不變量失敗 → exit 2；SIGINT／SIGTERM → 130／143 且不寫檔。
+- `statechart.ts` 依第一個位置參數自動分流 `.tla`／`.lean`；`--config` 只給 TLA+、`--tactics` 只給 Lean，錯用 exit 2。Lean 工具鏈依序找 `LEAN_SYSROOT`、套件根目錄 `PATH` 上的 `lean`／`lake`、mise 的 `http:lean` `v4.34.1`；解析到的二進位必須回報 `v4.34.1`，其他 pin 或版本 exit 2。互動執行會原地跑 `lake setup-file`，寫入 gitignored 的 `.lake/`，可能在沒有 manifest 的套件建立 `lake-manifest.json`；測試複製套件到暫存資料夾，checkout 保持乾淨。
+- 新增 `scripts/lean/**`：`Extract.lean`、`frontends/{facts,view}.ts`、`passes/{attribute,blocks,budget,check,contract,fold,inline,mark,reduce,trust,view-lemmas}.ts`、`backends/{lemma-chart,mermaid,proof-chart,report}.ts`、`ir.ts`、`pipeline.ts`、`run.ts`、`toolchain.ts`；新增 `lean-*.test.ts` 與 `lean-corpus/`（10 個案例的 `.lean`、`facts.json`、`lemmas.mmd`、`proof.mmd`、`report.md`、`expected.exit`）→ 引（原樣）。
+- `SKILL.md` 改寫：TLA+ 段保留，補 Lean 4 用法、`--view` 匯出介面、exit code 與信任邊界；「reader」統一改稱「operator」，TLA+ 與 Lean 的 hand-off 分開寫。`references/render.md` 補 Lean flowchart 的 `target`／`goalRoot`／`subRoot`／`termRoot`／`closed`／`sorry`／`error`／`open`／`axiom`／`native`／`restsOn`／`doubtPath`／`folded`／`stub`／`note` 類別，明說 flowchart 節點是 `rect`／`polygon`／`circle`，CSS 三種都要蓋 → 引（原樣）。
+- `poteto-help` 路由表的 statechart 一列改成「TLA+ 模型或 Lean 4 證明畫成 Mermaid，附每個規則破壞或未證明缺口的最短路徑」→ 引（連結照本地規則寫 `skill://statechart`）。
+- 沒有 skill、agent、automation 被新增或移除。
+
+引：上游 `pstack/skills/` 全引（本地 `skills/pstack/` 即全部）。
+
+- `pstack/agents/poteto-agent.md`、`pstack/agents/comment-sicko.md` → `agents/`（`poteto-agent` 的 `model` 欄位不引）。
+
+不引：
+
+- `pstack/automations/benny`：Cursor automation（Slack 回報分類與修復），omp 無對應機制。
+
+`pstack/docs/`、`assets/`、`README.md`、`.cursor-plugin/plugin.json`、`plugin.json` 不跟、不列（README 與 `docs/guide/06-verify-and-ship.md` 的 statechart 一句都在這些路徑）。
+
 ## 0.15.48
 
 基底：`pins/pstack.pin`。替換規則沿用 0.15.36 節。

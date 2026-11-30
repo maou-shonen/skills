@@ -8,6 +8,20 @@
 
 原則：先照上游原樣，矛盾之後再逐條修，每條修正記在這裡。
 
+## 0.15.49
+
+基底：`pins/pstack-claude.pin`。0.15.48 節的修正全部沿用。
+
+- `skills/statechart` 新增 Lean 4 證明編譯 → 引（原樣，內容同 omp 版 0.15.49 節：`lemmas.mmd`／`proof.mmd`／`report.md`／`facts.json`、`--view` 白話介面、`--tactics`、exit 0／1／2／130／143、Lean `v4.34.1` 工具鏈）。`scripts/lean/**`、`lean-*.test.ts`、`lean-corpus/` 一併引入。
+- `statechart/SKILL.md`、`references/render.md` 的 TLA+／Lean 分流、exit code 與 render 類別 → 引（原樣）。
+- `poteto-help` 路由表、`README.md` 技能表、`docs/guide/06-verify-and-ship.md` 的 statechart 一句 → 引（原樣）。
+- `plugin.json`、`.claude-plugin/plugin.json` 版號 → 不引（理由同 0.15.46）。
+- 沒有 skill、agent 被新增或移除。
+
+引：上游 `harness/pstack/claude-code/skills/` 全引。
+
+- `harness/pstack/claude-code/agents/poteto-agent.md`、`harness/pstack/claude-code/agents/comment-sicko.md` → `agents/`（只改 `model`／`effort`，見 0.15.46）。
+
 ## 0.15.48
 
 基底：`pins/pstack-claude.pin`。0.15.46 節的修正全部沿用。
