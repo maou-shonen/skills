@@ -8,6 +8,18 @@
 
 原則：先照上游原樣，矛盾之後再逐條修，每條修正記在這裡。
 
+## 0.15.50
+
+基底：`pins/pstack-claude.pin`。0.15.49 節的修正全部沿用。
+
+- `skills/statechart/SKILL.md`、`references/render.md` 文字收短 → 引（原樣，內容同 omp 版 0.15.50 節）。
+- `plugin.json`、`.claude-plugin/plugin.json` 版號 → 不引（理由同 0.15.46）。
+- 沒有 skill、agent 被新增或移除。
+
+引：上游 `harness/pstack/claude-code/skills/` 全引。
+
+- `harness/pstack/claude-code/agents/poteto-agent.md`、`harness/pstack/claude-code/agents/comment-sicko.md` → `agents/`（只改 `model`／`effort`，見 0.15.46）。
+
 ## 0.15.49
 
 基底：`pins/pstack-claude.pin`。0.15.48 節的修正全部沿用。
