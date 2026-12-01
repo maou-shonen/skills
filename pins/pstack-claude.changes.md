@@ -14,11 +14,15 @@
 
 - `skills/statechart/SKILL.md`、`references/render.md` 文字收短 → 引（原樣，內容同 omp 版 0.15.50 節）。
 - `plugin.json`、`.claude-plugin/plugin.json` 版號 → 不引（理由同 0.15.46）。
-- 沒有 skill、agent 被新增或移除。
+- 上游沒有 skill、agent 被新增或移除（本地刻意移除 `poteto-help`，見下）。
 
-引：上游 `harness/pstack/claude-code/skills/` 全引。
+引：上游 `harness/pstack/claude-code/skills/` 除 `poteto-help` 全引。
 
 - `harness/pstack/claude-code/agents/poteto-agent.md`、`harness/pstack/claude-code/agents/comment-sicko.md` → `agents/`（只改 `model`／`effort`，見 0.15.46）。
+
+不引：
+
+- `harness/pstack/claude-code/skills/poteto-help` → 已移除（刻意偏離）：使用者不需要，需要時直接看上游 <https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code/skills/poteto-help>。
 
 ## 0.15.49
 

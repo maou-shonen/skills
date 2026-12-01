@@ -68,15 +68,18 @@ await run({
     return m ? { path: `${base}/automations/${m[1]}`, skill: null } : null
   },
 
-  // skills 全引靠同名資料夾對上，只解析 agents/automations 的上游路徑。
+  // skills 以同名資料夾判定已引；agents 記全路徑，skills／automations 記到資料夾或 skill 名。
   *parseRecordLine(line) {
     if (!line.startsWith('- ')) return
     const base = claude ? tree : 'pstack'
     for (const quoted of line.match(/`[^`]+`/g) ?? []) {
       const item = quoted.slice(1, -1)
       if (item.includes('*') || item.includes(' ')) continue
-      if (!item.startsWith(`${base}/agents/`) && !item.startsWith(`${base}/automations/`)) continue
-      yield item.match(new RegExp(`^${base}/automations/[^/]+`))?.[0] ?? item
+      if (item.startsWith(`${base}/agents/`)) yield item
+      else {
+        const m = item.match(new RegExp(`^${base}/(?:skills|automations)/[^/]+`))
+        if (m) yield m[0]
+      }
     }
   },
 

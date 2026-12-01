@@ -11,14 +11,15 @@
 基底：`pins/pstack.pin`。替換規則沿用 0.15.36 節。
 
 - `statechart/SKILL.md` 與 `references/render.md` 文字收短（#1389），行為不變 → 引（原樣）。實質差異只有幾處：Lake 套件改建議先複製到暫存資料夾再跑，讓 `.lake/` 留在 checkout 外；`--tactics` 與「給非 Lean 讀者先看 `lemmas.mmd`」的說明刪去；`--out DIR` 必須是新的或空資料夾，改在 Run 段對兩種模式一起說；render 的 `<style>` 區塊明說要放在根 `<svg>` 元素內第一個位置，SVG 才是合法 XML。
-- 沒有 skill、agent、automation 被新增或移除；沒有模型路由變更。
+- 上游沒有 skill、agent、automation 被新增或移除（本地刻意移除 `poteto-help`，見下）；沒有模型路由變更。
 
-引：上游 `pstack/skills/` 全引（本地 `skills/pstack/` 即全部）。
+引：上游 `pstack/skills/` 除 `poteto-help` 全引（本地 `skills/pstack/` 其餘全部）。
 
 - `pstack/agents/poteto-agent.md`、`pstack/agents/comment-sicko.md` → `agents/`（`poteto-agent` 的 `model` 欄位不引）。
 
 不引：
 
+- `pstack/skills/poteto-help` → 已移除（刻意偏離）：使用者不需要，需要時直接看上游 <https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-help>。
 - `pstack/automations/benny`：Cursor automation（Slack 回報分類與修復），omp 無對應機制。
 
 `pstack/docs/`、`assets/`、`README.md`、`.cursor-plugin/plugin.json`、`plugin.json` 不跟、不列。

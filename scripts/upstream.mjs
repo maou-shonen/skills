@@ -132,6 +132,7 @@ ${c.portHelp}`)
       const status = records.get(item)
       if (!status) missing.push(item)
       else if (status === 'deferred') deferred.push(item)
+      else if (status === 'adopted' && skill) missing.push(item) // 記了「引」但沒有同名資料夾
     }
     const staleRecords = [...records.keys()].filter((item) => !items.has(item) && !(c.adoptedException && records.get(item) === 'adopted'))
     const upstreamSkills = new Set([...items.values()].filter(Boolean))
