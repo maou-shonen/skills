@@ -18,7 +18,7 @@
 - `cursor-team-kit` 的 `deslop`、`control-ui`、`control-cli` → 刻意偏離：上游 adapter 沒對應列，實際跑時模型回報「沒有 cursor-team-kit」就跳過 deslop，連同一行的 `no-comments`（本 plugin 自帶）也一起跳過。跟進上游時保留以下三處：
   - 新增 `skills/deslop/`：原樣搬自 `cursor/plugins` 的 `cursor-team-kit/skills/deslop/SKILL.md`（commit `aa9d1df`，MIT，`LICENSE` 一併放入），frontmatter 只加 `metadata.source: cursor-team-kit`。不改用內建 `/simplify`（範圍是重用與效率，不針對註解、`any`、try/catch），也不照 omp 版換 `unslop`（那是改文字）。
   - adapter 加 `## cursor-team-kit` 表：`deslop` 讀本地副本；`control-ui`／`control-cli` 依序用專案的 `verify-<app>`、內建 `run` skill、自己用 Playwright／tmux 驅動；`no-comments`／`comment-sicko` 標明自帶、不可跳過。都不算 skip。
-  - `poteto-mode` Non-negotiables 的「Before commit → `/deslop` from `cursor-team-kit`. Before review → no-comments.」拆成兩條，刪 `from cursor-team-kit`，改名 skill（`**deslop**`、`**no-comments**`），與其他 trigger 同寫法。playbooks、`README.md`、`docs/guide/` 裡的 `cursor-team-kit` 字樣不改，由 adapter 對應。
+  - `poteto-mode` Non-negotiables 的「Before commit → `/deslop` from `cursor-team-kit`. Before review → no-comments.」拆成兩條，刪 `from cursor-team-kit`，改成點名 skill（`**deslop**`、`**no-comments**`），與其他 trigger 同寫法。playbooks、`README.md`、`docs/guide/` 裡的 `cursor-team-kit` 字樣不改，由 adapter 對應。
 
 引：上游 `harness/pstack/claude-code/skills/` 除 `poteto-help` 全引。另引 `cursor-team-kit/skills/deslop`（見上）。
 
