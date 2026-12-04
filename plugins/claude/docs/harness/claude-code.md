@@ -42,6 +42,16 @@ This plugin picks every model from the tier table in the Subagents section of [p
 | `https://github.com/cursor/plugins/blob/main/pstack/<path>` | `<pstack>/<path>` when that file exists. The plugin ships the skills, `docs/guide/`, and `README.md`. Read the local copy and never fetch it. Give the user the URL when they need a link. |
 | Transcripts in `~/.cursor/projects/<slug>/agent-transcripts/` | `~/.claude/projects/<slug>/<session>.jsonl`. The slug is the workspace path with each `/` and `.` changed to `-`, so `/Users/you/proj` is `-Users-you-proj`. The newest `.jsonl` directly in that folder is the current session. Its `<session>/subagents/` folder holds subagent transcripts. Read only this workspace's folder. |
 
+## cursor-team-kit
+
+Some steps name a skill from Cursor's `cursor-team-kit` plugin. None of these is a skip, so write no `Skipped` line.
+
+| Cursor | Claude Code |
+| --- | --- |
+| `/deslop`, the `deslop` skill | `Read` `<pstack>/skills/deslop/SKILL.md` and follow it. This plugin ships a copy. |
+| `control-ui`, `control-cli` | Use the project's `verify-<app>` skill when one exists. Otherwise use the built-in `run` skill when the session offers it. Otherwise drive the app yourself: Playwright for a browser or Electron UI, `tmux` or a pty script for a CLI or TUI. |
+| `no-comments`, `comment-sicko` | Not from `cursor-team-kit`. This plugin ships both, so never skip them. |
+
 ## Cursor-only features
 
 Claude Code has no Cursor Automations, Bugbot, Cursor cloud agents, or built-in PR tool. When a step needs one, put one line in your reply, `Skipped in Claude Code: <step>. <reason>.`, then go on to the next step. Do not stop, ask, or retry. When a later step needs what the skipped step made, such as a URL or a key, leave a placeholder and name it in the line.
