@@ -6,6 +6,27 @@
 
 `audit` 讀最新版本節：pin 上游每個 `pstack/skills/<skill>` 要在 `plugins/omp/skills/pstack/` 有同名資料夾，`pstack/agents/*`、`pstack/automations/*` 要在引／不引／待定有名。待定放行但提醒。
 
+## 0.15.51
+
+基底：`pins/pstack.pin`。替換規則沿用 0.15.36 節。0.15.50→0.15.51 只有一個 commit（`aa9d1df`，#1422）。
+
+- 新增 `no-prose`：盤點範圍內給 agent 讀的 markdown，逐條分類；能機械檢查的改寫成型別、lint、測試並刪掉原文，已被 code 或既有檢查涵蓋的直接刪；剩下的文字用預先登記門檻的三組盲測 ablation 決定去留；只在打 `/no-prose` 時跑 → 引（marketplace 的 maou-omp 加列 `./skills/pstack/no-prose`）。改寫：盤點清單 `.cursor/rules/**`、`.cursor/skills/**` → `.omp/rules/**`、`.omp/skills/**`；Eval playbook 連結與 skill 提及改 `skill://`；評審「另一家廠牌的 judge model」→ 獨立 `task` 調用的盲評（席位隔離，不靠廠牌）。
+- `poteto-mode/playbooks/eval.md`：依改動規模決定評測大小、預先登記（變體、任務、檢查、排除規則、門檻）、對照組與負對照任務、多段改動做 ablation、先跑確定性檢查再請 judge（確定性檢查已能決定就不請）、pairwise 兩輪對調 A/B 順序並檢查冗長偏差、先試跑 baseline 排除天花板／地板效應、`k >= 2` 重複試驗、從 transcript 查遵循與污染（intention-to-treat）、prose 類結果附盲配對、Reply 欄位更新 → 引。不引：`(task, model)` 改寫 `(task, tier)`；judge「from a vendor other than yours」不引（同 0.15.36 席位隔離）；transcript 路徑維持 omp 寫法。順手修正：第 4 步殘留的 `claude-opus-5-5-medium-fast` → `sonic`（skill 側不寫 slug）。
+- `poteto-help` 路由表、Close calls 加 `/no-prose`；`references/recipes.md` 加 `/reframe`、`/no-prose` 兩條 → 不引：`poteto-help` 已移除。
+- `README.md`、`docs/guide/09-make-it-yours.md` 加 `/no-prose` 介紹 → 不跟（見下）。
+- 沒有 agent、automation 新增或移除；沒有模型路由變更。
+
+引：上游 `pstack/skills/` 除 `poteto-help` 全引（本地 `skills/pstack/` 其餘全部，含新增 `no-prose`）。
+
+- `pstack/agents/poteto-agent.md`、`pstack/agents/comment-sicko.md` → `agents/`（`poteto-agent` 的 `model` 欄位不引）。
+
+不引：
+
+- `pstack/skills/poteto-help` → 已移除（刻意偏離）：使用者不需要，需要時直接看上游 <https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-help>。
+- `pstack/automations/benny`：Cursor automation（Slack 回報分類與修復），omp 無對應機制。
+
+`pstack/docs/`、`assets/`、`README.md`、`.cursor-plugin/plugin.json`、`plugin.json` 不跟、不列。
+
 ## 0.15.50
 
 基底：`pins/pstack.pin`。替換規則沿用 0.15.36 節。

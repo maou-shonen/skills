@@ -8,6 +8,25 @@
 
 原則：先照上游原樣，矛盾之後再逐條修，每條修正記在這裡。
 
+## 0.15.51
+
+基底：`pins/pstack-claude.pin`。0.15.50 節的修正全部沿用。0.15.50→0.15.51 只有一個 commit（`aa9d1df`，#1422）。
+
+- 新增 `skills/no-prose`（內容同 omp 版 0.15.51 節）→ 引（原樣，含 adapter 提示行）。只改一處：評審「另一家廠牌的 judge model」→ 新的隔離 subagent 盲評（理由同 0.15.46：獨立性靠隔離，不靠混廠牌）。
+- `skills/poteto-mode/playbooks/eval.md` 評測控制更新（內容同 omp 版 0.15.51 節）→ 引（原樣）。保留 0.15.46 的 tier 寫法：第 4 步 dispatcher 走 mechanical tier；第 5 步 judge 走新的隔離 subagent，「from a vendor other than yours」不引。
+- `README.md` 技能表與範例、`docs/guide/09-make-it-yours.md` 加 `/no-prose` → 引（原樣）。README 範例區的 `help:` 那行本地已隨 `poteto-help` 移除，`no-prose:` 照樣接在 `correct:` 後。
+- `skills/poteto-help` 路由表、Close calls、`references/recipes.md`（`/reframe`、`/no-prose`）→ 不引：`poteto-help` 已移除。
+- `plugin.json`、`.claude-plugin/plugin.json` 版號 → 不引（理由同 0.15.46）。
+- 沒有 agent 新增或移除。
+
+引：上游 `harness/pstack/claude-code/skills/` 除 `poteto-help` 全引。另引 `cursor-team-kit/skills/deslop`（見 0.15.50）。
+
+- `harness/pstack/claude-code/agents/poteto-agent.md`、`harness/pstack/claude-code/agents/comment-sicko.md` → `agents/`（只改 `model`／`effort`，見 0.15.46）。
+
+不引：
+
+- `harness/pstack/claude-code/skills/poteto-help` → 已移除（刻意偏離）：使用者不需要，需要時直接看上游 <https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code/skills/poteto-help>。
+
 ## 0.15.50
 
 基底：`pins/pstack-claude.pin`。0.15.49 節的修正全部沿用。
