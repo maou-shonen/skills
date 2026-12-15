@@ -2,7 +2,3 @@ pre-commit:
   jobs:
     - name: check-links
       run: zx scripts/check-links.ts
-    - name: bump-version
-      run: zx scripts/bump-version.ts && git add .claude-plugin/marketplace.json
-      skip:
-        - run: git diff --cached --quiet -- plugins/ .claude-plugin/marketplace.json
