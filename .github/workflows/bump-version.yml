@@ -1,0 +1,51 @@
+name: bump-version
+ 
+# 合進 main 後替有變更的 plugin 升 version（YYYY.MMDD.N），一次 push 一個 bump commit。
+# GITHUB_TOKEN 推的 commit 不會再觸發 workflow，不會循環。
+ 
+on:
+  push:
+    branches: [main]
+    paths: ['plugins/**']
+ 
+concurrency:
+  group: bump-version
+  cancel-in-progress: false
+ 
+permissions:
+  contents: write
+ 
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Taipei
+    steps:
+      # 取最新的 main 而不是觸發的 sha，前一次 bump 才會算進來。
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: bump
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          base="$BEFORE"
+          git cat-file -e "$base^{commit}" 2>/dev/null || base="$AFTER^"
+          npx --yes zx scripts/bump-version.ts "$base" "$AFTER" | tee /tmp/bump.log
+      - name: commit
+        run: |
+          git diff --quiet -- .claude-plugin/marketplace.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "chore: bump plugin version" -m "$(cat /tmp/bump.log)" -- .claude-plugin/marketplace.json
+          for i in 1 2 3; do
+            git push origin HEAD:main && exit 0
+            git pull --rebase -q origin main
+          done
+          exit 1
+ 
