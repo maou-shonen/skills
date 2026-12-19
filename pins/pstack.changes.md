@@ -15,6 +15,7 @@
 - `poteto-help` 路由表、Close calls 加 `/no-prose`；`references/recipes.md` 加 `/reframe`、`/no-prose` 兩條 → 不引：`poteto-help` 已移除。
 - `README.md`、`docs/guide/09-make-it-yours.md` 加 `/no-prose` 介紹 → 不跟（見下）。
 - 沒有 agent、automation 新增或移除；沒有模型路由變更。
+- 自撰（刻意偏離）：`poteto-mode/playbooks/opening-a-pr.md` 加一段、`worker.md` 加一條：GitHub PR 若截圖或影片比 diff 更快說明變化，優先用 PR artifact（`gh pr-artifact publish`，2026-12-15 public preview）發佈並在 `## Verification` 連過去；失敗就改貼 PR comment。
 
 引：上游 `pstack/skills/` 除 `poteto-help` 全引（本地 `skills/pstack/` 其餘全部，含新增 `no-prose`）。
 
