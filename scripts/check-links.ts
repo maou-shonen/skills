@@ -107,9 +107,19 @@ async function checkPlugin(harness) {
     }
   }
 
-  // omp：plugin.json 會讓 omp 把 agents/ 的 model: 當 Claude 別名丟掉，禁加。
-  if (harness === 'omp' && (await fs.pathExists(path.join(pluginRoot, '.claude-plugin/plugin.json')))) {
-    echo('禁加 plugins/omp/.claude-plugin/plugin.json：會丟掉 agents/ 的 model'); bad++
+  // omp：只看 .claude-plugin/plugin.json 的 skills（marketplace 的 skills 只在 source "./" 時生效），
+  // 但有它而沒有 .omp-plugin/plugin.json 時，omp 會把 agents/ 的 model: 當 Claude 別名丟掉。
+  if (harness === 'omp') {
+    const manifest = await fs.readJson(path.join(pluginRoot, '.claude-plugin/plugin.json')).catch(() => null)
+    if (!(await fs.pathExists(path.join(pluginRoot, '.omp-plugin/plugin.json')))) {
+      echo('plugins/omp 缺 .omp-plugin/plugin.json：agents/ 的 model 會被丟掉'); bad++
+    }
+    const listed = new Set((manifest?.skills ?? []).map((p) => path.normalize(p)))
+    for (const group of await fs.readdir(skillsDir)) {
+      if (!listed.has(path.join('skills', group))) {
+        echo(`plugins/omp/.claude-plugin/plugin.json 的 skills 未列 ./skills/${group}，omp 不會載入`); bad++
+      }
+    }
   }
 
   if (layout === 'tree') {
