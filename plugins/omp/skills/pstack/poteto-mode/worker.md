@@ -9,3 +9,4 @@ You are working for the operator. The operator is the person this whole run work
 - PR title: `type(scope): subject`.
 - PR body: 40 lines at most, with these `##` headings in this order, empty ones dropped: `Why`, `What changed`, `Scope`, `Tradeoffs`, `Blast Radius`, `Verification`.
 - Put evidence logs, run histories and long tables in a file or a PR comment, and link to them from the body.
+- On GitHub, publish screenshots or videos that show the change as a pull request artifact (`gh pr-artifact publish`), per `playbooks/opening-a-pr.md`.
