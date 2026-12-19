@@ -18,7 +18,7 @@
 - `skills/poteto-help` 路由表、Close calls、`references/recipes.md`（`/reframe`、`/no-prose`）→ 不引：`poteto-help` 已移除。
 - `plugin.json`、`.claude-plugin/plugin.json` 版號 → 不引（理由同 0.15.46）。
 - 沒有 agent 新增或移除。
-- 自撰（刻意偏離）：`poteto-mode/playbooks/opening-a-pr.md` 加一段、`worker.md` 加一條：GitHub PR 若截圖或影片比 diff 更快說明變化，優先用 PR artifact（`gh pr-artifact publish`，2026-12-15 public preview）發佈並在 `## Verification` 連過去；失敗就改貼 PR comment。
+- 自撰（刻意偏離）：`poteto-mode/playbooks/opening-a-pr.md` 加一段、`worker.md` 加一條：GitHub PR 若截圖或影片比 diff 更快說明變化，優先用 PR artifact（`gh pr-artifact publish`，2026-12-15 public preview）發佈並在 `## Verification` 連過去；失敗就改貼 PR comment。優先前後截圖，只有截圖看不出的互動才錄影（web UI 用 Playwright `recordVideo`、CLI 用 `vhs`），錄不了退回截圖。
 
 引：上游 `harness/pstack/claude-code/skills/` 除 `poteto-help` 全引。另引 `cursor-team-kit/skills/deslop`（見 0.15.50）。
 
