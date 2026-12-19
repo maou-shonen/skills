@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "maou-omp",
-      "version": "2026.1215.1",
+      "version": "2026.1219.0",
       "source": "./plugins/omp",
       "strict": false,
       "description": "omp only. All 73 dev skills: pstack + matt (both omp-adapted) + self-authored.",
