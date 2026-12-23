@@ -95,11 +95,13 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 | Tier | Job | `agent` |
 |---|---|---|
-| mechanical | strictly mechanical edits, renames, data collection, transcript slicing | `sonic` (`@smol`) |
-| code | features, bug-fixes, perf, refactors, explorers, investigators, verification workers | `task` (`@task`, defaults to the parent model) |
-| judgment | cross-cutting design, gnarly concurrency, subtle algorithms, synthesis, judges | `deep` (`@deep`) |
+| mini | the brief already settles the result: mechanical edits, renames, data collection, transcript slicing, cutting, transcoding, subtitling, or rendering to a settled spec, agents that only dispatch, poll, or pack results | `sonic` (`@smol`) |
+| default | the approach is settled and a check catches a mistake: features, fix implementation, refactors, perf work, explorers, verification workers, reviewers, building to a settled design, technical prose | `task` (`@task`, defaults to the parent model) |
+| deep | a mistake goes unnoticed and later work builds on it: locating a bug's root cause, architecture and cross-cutting design, concurrency or algorithm design, synthesis, judges, review of high-risk changes (security or permissions, data migration or deletion, concurrency, public APIs), creative work (concepts, scripts, storyboards, visual and UI design, animation and pacing, marketing copy, the code that composes a video's scenes) | `deep` (`@deep`) |
 
-If no `deep` agent exists, run judgment work on `task` and say once per session that `deep` is missing (see `/setup-pstack`). Don't stop. A playbook step that says `poteto-agent`, or a routed skill (`interrogate`, `reflect`, `swarm`) that names its own agent, keeps that agent; the tier only decides when the step leaves `agent` open. Keep the role the brief names, so a diverse panel stays diverse.
+A run that fails its check reruns one tier up, and deep is the top. Say so when you do.
+
+If no `deep` agent exists, run deep-tier work on `task` and say once per session that `deep` is missing (see `/setup-pstack`). Don't stop. A playbook step that says `poteto-agent`, or a routed skill (`interrogate`, `reflect`, `swarm`) that names its own agent, keeps that agent; the tier only decides when the step leaves `agent` open. Keep the role the brief names, so a diverse panel stays diverse.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same brief run fresh in a clean subagent.
 

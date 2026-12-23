@@ -93,11 +93,11 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 | Tier | Job | `model`, `effort` |
 |---|---|---|
-| mechanical | strictly mechanical edits, renames, data collection, transcript slicing, agents that only dispatch, poll, or pack results | `haiku`, `high` |
-| default | features, fix implementation, refactors, perf work, explorers, verification workers, reviewers, panel seats, prose | `sonnet`, `high` |
-| deep | locating a bug's root cause, architecture and cross-cutting design, subtle concurrency or algorithms, synthesis, judges | `opus`, `high` |
+| mini | the brief already settles the result: mechanical edits, renames, data collection, transcript slicing, cutting, transcoding, subtitling, or rendering to a settled spec, agents that only dispatch, poll, or pack results | `haiku`, `high` |
+| default | the approach is settled and a check catches a mistake: features, fix implementation, refactors, perf work, explorers, verification workers, reviewers, building to a settled design, technical prose | `sonnet`, `high` |
+| deep | a mistake goes unnoticed and later work builds on it: locating a bug's root cause, architecture and cross-cutting design, concurrency or algorithm design, synthesis, judges, review of high-risk changes (security or permissions, data migration or deletion, concurrency, public APIs), creative work (concepts, scripts, storyboards, visual and UI design, animation and pacing, marketing copy, the code that composes a video's scenes) | `opus`, `high` |
 
-Never pass `fable`. Raise `effort` to `xhigh` only after a run on its tier failed its check, and say so. Every seat of a panel or race runs on the same tier. Its independence comes from isolation: each seat starts from a fresh context, sees none of the others, and works the same brief blind.
+Never pass `fable`. A run that fails its check reruns one tier up, and a failed deep run reruns at `xhigh` `effort`. Say so when you do. Every seat of a panel or race runs on the same tier. Its independence comes from isolation: each seat starts from a fresh context, sees none of the others, and works the same brief blind.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same brief run fresh in a clean subagent.
 
