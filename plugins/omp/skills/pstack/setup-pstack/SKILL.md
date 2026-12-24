@@ -5,7 +5,7 @@ description: Show the operator what models pstack roles resolve to and record pe
 
 # Setup pstack
 
-Skills never pick a model. pstack spawns name one of three omp agents by tier (see poteto-mode **Spawn by tier, not by model**): `sonic` for mechanical work, `task` for code work, `deep` for judgment work. The plugin ships `deep`, `poteto-agent`, and `comment-sicko`. This skill is a mirror: it shows what each agent resolves to and records the operator's choices. The chat model stays the operator's choice, made with `/model`. Slugs live in `modelRoles` only. This skill never writes a slug.
+Skills never pick a model. pstack spawns name one of three omp agents by tier (see poteto-mode **Spawn by tier, not by model**): `sonic` for mini, `task` for default, `deep` for deep. The plugin ships `deep`, `poteto-agent`, and `comment-sicko`. This skill is a mirror: it shows what each agent resolves to and records the operator's choices. The chat model stays the operator's choice, made with `/model`. Slugs live in `modelRoles` only. This skill never writes a slug.
 
 How omp resolves an agent's model (oh-my-pi `docs/task-agent-discovery.md`, `packages/coding-agent/src/task/agents.ts`): `task.agentModelOverrides.<agent>` wins, then the agent's frontmatter `model`. Bundled `sonic` uses `@smol`; bundled `task` uses `@task` (unset means the parent model). `@<role>` resolves through `modelRoles.<role>`. Discovery precedence: project `.omp/agents/` wins over `~/.omp/agent/agents/`, which wins over the plugin's `agents/`.
 
@@ -24,7 +24,7 @@ Present one table, one row per tier agent (`sonic`, `task`, `deep`), with its al
 
 ### 2. Ask what to change
 
-Ask per tier whether to keep the default or point the agent at another alias. Judgment deserves the best model, code a cheap fast one, mechanical whatever is free. Prefer `ask` over free text.
+Ask per tier whether to keep the default or point the agent at another alias. Deep deserves the best model, default a cheap fast one, mini whatever is free. Prefer `ask` over free text.
 
 Budget tiers (`large` / `medium` / `small` effort scaling) are not supported yet. Quota gaps across providers are tenfold and reset weekly, so effort scaling without wallet awareness misleads. Leave budget control to `modelRoles`.
 

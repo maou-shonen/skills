@@ -14,7 +14,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Set N from the design directions. Default 2-3. Spawn more for multiple design directions, and repeat one configuration when the work is generation-bound, not judgment-sensitive. Model per tier is the harness's business: each tier runs on whatever the worker config assigns.
+3. Set N from the design directions. Default 2-3. Spawn more for multiple design directions, and repeat one configuration when the work is generation-bound, not judgment-sensitive. Every runner runs on the default tier per the Subagents section of the [**poteto-mode**](skill://poteto-mode) skill, or on the deep tier when the artifact is a design or creative work. Model per tier is the harness's business: each tier runs on whatever the worker config assigns.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the [**separate-before-serializing-shared-state**](skill://principle-separate-before-serializing-shared-state) principle skill.
 
 ## Phase B: Fan out
@@ -25,7 +25,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one judge in an isolated subagent that saw none of the candidates being written. While you read in Phase D, it scores each candidate, by path label, on each rubric criterion and recommends a base. If no judge can be spawned, skip it and say so.
+After all Phase B candidates complete, spawn one judge on the deep tier, in an isolated subagent that saw none of the candidates being written. While you read in Phase D, it scores each candidate, by path label, on each rubric criterion and recommends a base. If no judge can be spawned, skip it and say so.
 
 ## Phase D: Pick a base
 

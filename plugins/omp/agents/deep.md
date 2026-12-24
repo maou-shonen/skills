@@ -28,7 +28,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 name: deep
-description: Judgment-tier subagent for cross-cutting design, subtle algorithms, synthesis, and judging
+description: Deep-tier subagent for root causes, architecture, concurrency and algorithm design, synthesis, judging, high-risk review, and creative work
 spawns: "*"
 model: "@deep"
 thinking-level: "auto"
