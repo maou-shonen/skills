@@ -23,6 +23,7 @@
   - deep 含 bug 根因、架構、並行與演算法的設計（照定案實作走 default）、綜合、評審、高風險改動的審查（安全與權限、資料遷移或刪除、並行、對外 API）、創意工作（企劃、腳本、分鏡、視覺與 UI 設計、動畫節奏、行銷文案、組影片畫面的程式）。照定案執行的轉檔、剪接、上字幕走 mini。
   - 失敗改成升一層重跑，deep 失敗才升 `xhigh`；原本是同一層直接升 `xhigh`。
   - `arena` 的 runner 遇到設計或創意工作走 deep，其他走 default。`interrogate` 固定 default（每個發現都附實跑結果，錯了抓得到），並刪掉已不存在的 `interrogate reviewers` 設定列說法。
+  - `swarm` 的 worker 照自己那一片的層走，取代 0.15.46 節的「default 或 mechanical」；race 仍全部同層。
   - 上游的「Pick each subagent's reasoning level for the job」全部改成 pick tier，同一行已寫 tier 的直接刪：effort 只看 tier 表。
   - `README.md`、`docs/guide/` 的模型敘述改照 tier 表（0.15.46 節原本不改）。上游再動這些段落時不引。
 - 自撰（刻意偏離）：`poteto-mode/playbooks/opening-a-pr.md` 加一段、`worker.md` 加一條：GitHub PR 若截圖或影片比 diff 更快說明變化，優先用 PR artifact（`gh pr-artifact publish`，2026-12-15 public preview）發佈並在 `## Verification` 連過去；失敗就改貼 PR comment。優先前後截圖，只有截圖看不出的互動才錄影（web UI 用 Playwright `recordVideo`、CLI 用 `vhs`），錄不了退回截圖。

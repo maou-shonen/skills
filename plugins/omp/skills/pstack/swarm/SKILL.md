@@ -27,7 +27,7 @@ Open a todolist with one entry per phase before launching anything.
 
 ## Phase B: Fan out
 
-Spawn one `task` call per worker, each on the default tier's worker (on omp, `agent`: `task`) in an isolated worktree (on omp, `isolated: true`). Fire independent workers together so they run concurrently.
+Spawn one `task` call per worker, each on its step 4 tier's `agent` in an isolated worktree (on omp, `isolated: true`). Fire independent workers together so they run concurrently.
 
 When a worker must start from a non-default base, create its `git worktree` on that base first and point the worker at that path.
 

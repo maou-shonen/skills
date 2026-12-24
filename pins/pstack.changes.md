@@ -21,6 +21,7 @@
   - deep 含 bug 根因、架構、並行與演算法的設計（照定案實作走 default）、綜合、評審、高風險改動的審查（安全與權限、資料遷移或刪除、並行、對外 API）、創意工作（企劃、腳本、分鏡、視覺與 UI 設計、動畫節奏、行銷文案、組影片畫面的程式）。照定案執行的轉檔、剪接、上字幕走 mini。
   - 失敗升一層重跑，到 deep 為止。
   - `arena` 的 runner 遇到設計或創意工作走 deep，其他走 default；judge 走 deep。
+  - `poteto-agent`（跑 `@task`）只給 playbook 直接派的 default 層；mini、deep 用該層的 agent，否則找根因和失敗升層都用不到 `deep`。`swarm` 的 worker 照自己那一片的層選 agent，不再固定 `task`。
 
 引：上游 `pstack/skills/` 除 `poteto-help` 全引（本地 `skills/pstack/` 其餘全部，含新增 `no-prose`）。
 

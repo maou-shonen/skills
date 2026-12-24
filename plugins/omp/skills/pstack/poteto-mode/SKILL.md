@@ -87,7 +87,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 ## Subagents
 
-**Use `agent`: `poteto-agent` for any subagent you spawn directly inside a playbook step.** The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `reflect`, `swarm`) set their own `agent`. Respect it.
+**Use `agent`: `poteto-agent` for any default-tier subagent you spawn directly inside a playbook step.** A mini or deep one uses its tier's agent from the table below. The chat that receives `/poteto-mode` runs the playbook itself. Routed workflow skills (`interrogate`, `reflect`) set their own `agent`. Respect it.
 
 **One task call per spawn.** Full tools per spawn, file pointers not inlined context. Fire independent spawns together so they run concurrently. Never batch dependent steps into one call: a step that needs the prior step's result waits for it, then carries that result in its own brief. Repeat shared background per brief. Clean context beats saved words.
 
@@ -101,7 +101,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 A run that fails its check reruns one tier up, and deep is the top. Say so when you do.
 
-If no `deep` agent exists, run deep-tier work on `task` and say once per session that `deep` is missing (see `/setup-pstack`). Don't stop. A playbook step that says `poteto-agent`, or a routed skill (`interrogate`, `reflect`, `swarm`) that names its own agent, keeps that agent; the tier only decides when the step leaves `agent` open. Keep the role the brief names, so a diverse panel stays diverse.
+If no `deep` agent exists, run deep-tier work on `task` and say once per session that `deep` is missing (see `/setup-pstack`). Don't stop. A playbook step that says `poteto-agent`, or a routed skill (`interrogate`, `reflect`) that names its own agent, keeps that agent; the tier only decides when the step leaves `agent` open. Keep the role the brief names, so a diverse panel stays diverse.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same brief run fresh in a clean subagent.
 
